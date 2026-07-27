@@ -31,31 +31,8 @@ if (!newstudent.name || !newstudent.age) {
 })
 
 //----------------put
-app.put('/api/students/:id',(req,res)=>{
-    const studentId=parseInt(req.params.id);
-    const {name,age}=req.body;
-    const student=students.find(s => s.id  === studentId);
-   if(!student){
-    return res.status(404).json({
-        success:false,
-        message:"Student not found"
-
-    })}
-
-    if(name){
-        student.name=name;
-    }
-    if(age){
-        student.age=age;
-    }
-    res.status(200).json({
-        status:true,
-        message:"Student updated successfully",
-        data:student
-    })
 
 
-})
     app.listen(PORT,()=>{
     console.log(`Server is running on port ${PORT}`)
 })
